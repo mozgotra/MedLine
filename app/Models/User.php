@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -24,7 +25,8 @@ use Illuminate\Support\Str;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login', 'password'])]
+
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -47,12 +49,32 @@ class User extends Authenticatable
     /**
      * Get the user's initials
      */
+    // public function initials(): string
+    // {
+    //     $initials = Str::initials($this->name, true);
+
+    //     return Str::length($initials) > 1
+    //         ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
+    //         : $initials;
+    // }
     public function initials(): string
     {
-        $initials = Str::initials($this->name, true);
+        return Str::upper(Str::substr($this->lastname, 0, 1) . Str::substr($this->firstname, 0, 1));
+    }
 
-        return Str::length($initials) > 1
-            ? Str::substr($initials, 0, 1).Str::substr($initials, -1)
-            : $initials;
+    public function fullName(): string
+    {
+        return trim("{$this->lastname} {$this->firstname} {$this->middlename}");
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /** @return HasMany<Order, $this> */
+    public function orders():HasMany
+    {
+        return $this->hasMany(Order::class);
     }
 }
