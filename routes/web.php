@@ -11,9 +11,9 @@ Route::redirect('/', '/login')->name('home');
 
 Route::middleware('auth')->group(function () {
     // Fortify после входа/регистрации ведёт на /dashboard — разводим по ролям
-    Route::get('dashboard', fn() => redirect()->route(
-        auth()->user()->isAdmin() ? 'admin.orders' : 'orders.index'
-    ))->name('dashboard');
+    // Route::get('dashboard', fn() => redirect()->route(
+    //     auth()->user()->isAdmin() ? 'admin.orders' : 'orders.index'
+    // ))->name('dashboard');
 
     Route::middleware('user')->group(function () {
         Route::livewire('orders', 'pages::orders.index')->name('orders.index');

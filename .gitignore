@@ -1,3 +1,4 @@
+.github/workflows
 /.phpunit.cache
 /node_modules
 /public/build
@@ -38,3 +39,4 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+

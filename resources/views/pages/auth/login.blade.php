@@ -11,14 +11,14 @@
 
             <!-- Email Address -->
             <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
+                name="login"
+                :label="__('login')"
+                :value="old('login')"
+                type="text"
                 required
                 autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
+                autocomplete="login"
+                placeholder="login"
             />
 
             <!-- Password -->

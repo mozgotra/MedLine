@@ -34,12 +34,6 @@
                 autofocus
                 autocomplete="additional-name" />
 
-
-
-
-
-
-
             <flux:input
                 name="tel"
                 label="Телефон"
