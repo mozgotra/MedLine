@@ -26,14 +26,14 @@ new #[Title('Запись к врачу')] class extends Component {
         ];
     }
 
-   public function save(): void
+    public function save(): void
     {
         $data = $this->validate();
         $data['status_id'] = Status::where('title', Status::NEW)->value('id');
  
         auth()->user()->orders()->create($data);
  
-        session()->flash('success', 'Вы записаны на приём. Статус записи — «новая».');
+        session()->flash('success', 'Вы записаны на приём. Статус заявки — «Новая».');
         $this->redirectRoute('orders.index', navigate: true);
     }
 }; ?>
@@ -41,7 +41,7 @@ new #[Title('Запись к врачу')] class extends Component {
 
 <section class="mx-auto w-full max-w-2xl">
     <flux:heading size="xl" level="1">Запись к врачу</flux:heading>
-    <flux:subheading class="mb-6">Заполните форму — менеджер клиники подтвердит запись.</flux:subheading>
+    <flux:subheading class="mb-6">Заполните форму для записи на приём.</flux:subheading>
  
     <form wire:submit="save" class="grid gap-6 sm:grid-cols-2">
         <flux:select wire:model="specialization" label="Специализация" required>
@@ -52,12 +52,19 @@ new #[Title('Запись к врачу')] class extends Component {
         </flux:select>
  
         <flux:select wire:model="doctor" label="Врач" required>
+            <flux:select.option value="">Выберите врача</flux:select.option>
+            @foreach (\App\Models\Order::DOCTORS as $item)
+                <flux:select.option :value="$item">{{ $item }}</flux:select.option>
+            @endforeach
+        </flux:select>
+
         <flux:input wire:model="date" type="date" label="Дата приёма" :min="now()->toDateString()" required />
-<flux:input wire:model="time" type="time" label="Время приёма" required />
+        <flux:input wire:model="time" type="time" label="Время приёма" required />
  
-<flux:textarea wire:model="reason" label="Причина обращения" rows="3" class="sm:col-span-2" required
-    placeholder="Кратко опишите жалобы" />
-<flux:radio.group wire:model="payment" label="Способ оплаты" class="sm:col-span-2">
+        <flux:textarea wire:model="reason" label="Причина обращения" rows="3" class="sm:col-span-2" required
+            placeholder="Опишите жалобу" />
+
+        <flux:radio.group wire:model="payment" label="Способ оплаты" class="sm:col-span-2">
             @foreach(\App\Models\Order::PAYMENTS as $item)
                 <flux:radio :value="$item" :label="$item" />
             @endforeach
@@ -69,4 +76,3 @@ new #[Title('Запись к врачу')] class extends Component {
         </div>
     </form>
 </section>
-
